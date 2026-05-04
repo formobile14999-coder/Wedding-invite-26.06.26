@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+@font-face {
+    font-family: 'Lovelace';
+    src: url('Lovelace-ExtraLight.ttf');
+}
+
+@font-face {
+    font-family: 'Ceremonious';
+    src: url('CeremoniousOne-Regular.ttf');
+}
+
+body {
+    margin: 0;
+    background: #f6f5f3;
+    font-family: 'Lovelace', serif;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 390px;
+    background: white;
+    padding: 25px 18px;
+    position: relative;
+}
+
+/* Заголовки */
+.section-title {
+    font-family: 'Ceremonious';
+    font-size: 36px;
+    text-align: center;
+    margin: 30px 0 10px;
+}
+
+/* Декор за фото */
+.hero {
+    position: relative;
+}
+
+.hero-bg {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    width: 100%;
+    opacity: 0.25;
+    z-index: 0;
+}
+
+.polaroid {
+    position: relative;
+    z-index: 1;
+    background: white;
+    padding: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    margin: 20px auto;
+    width: 90%;
+    transform: translateY(30px);
+    opacity: 0;
+    transition: 0.8s;
+}
+
+.polaroid.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.polaroid img {
+    width: 100%;
+}
+
+.caption {
+    text-align: center;
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+/* Дата */
+.date {
+    text-align: center;
+    font-size: 26px;
+}
+
+/* Таймер */
+.timer {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.timer-grid {
+    display: flex;
+    justify-content: space-between;
+}
+
+.timer-grid div {
+    width: 23%;
+    background: #f3f1ee;
+    padding: 10px;
+}
+
+.timer-grid span {
+    font-size: 22px;
+}
+
+/* Текст */
+.text {
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.8s;
+}
+
+.text.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Программа */
+.timeline {
+    text-align: center;
+}
+
+.timeline span {
+    display: block;
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+/* Пожелания */
+.wish-box {
+    background: #f3f1ee;
+    padding: 15px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Кнопки */
+.button {
+    background: #6e6258;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.map-btn {
+    background: black;
+    color: white;
+    padding: 12px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Форма */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    font-family: 'Lovelace';
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HERO -->
+<div class="hero">
+<img src="wedd.png" class="hero-bg">
+
+<div class="polaroid fade">
+<img src="photo3.jpg">
+<div class="caption">Диана и Илья</div>
+</div>
+</div>
+
+<div class="date">26.06.2026</div>
+
+<!-- Таймер -->
+<div class="timer">
+<div class="timer-grid">
+<div><span id="d"></span><p>дней</p></div>
+<div><span id="h"></span><p>часов</p></div>
+<div><span id="m"></span><p>минут</p></div>
+<div><span id="s"></span><p>секунд</p></div>
+</div>
+</div>
+
+<!-- ТЕКСТ -->
+<div class="section-title">Дорогие гости</div>
+
+<div class="text fade">
+Мы будем счастливы разделить с вами радость неповторимого для нас дня - дня нашей свадьбы!  
+Приглашаем вас присоединиться к нашему празднику и украсить его своим присутствием 26-го июня!
+</div>
+
+<!-- МЕСТО -->
+<div class="section-title">Место проведения</div>
+
+<div class="polaroid fade">
+<img src="photo4.jpg">
+</div>
+
+<div class="text">
+ул. Лазурная 39, ст 1<br>
+Терраса номер 3 / купол
+</div>
+
+<a href="https://yandex.ru/maps/?text=ул. Лазурная 39" target="_blank">
+<div class="map-btn">Открыть в Яндекс Картах</div>
+</a>
+
+<!-- ПРОГРАММА -->
+<div class="section-title">Программа</div>
+
+<div class="timeline">
+<span>17:00</span> Сбор гостей
+<span>18:00</span> Церемония
+<span>18:30</span> Банкет
+</div>
+
+<div class="polaroid fade">
+<img src="photo5.jpg">
+</div>
+
+<!-- ПОЖЕЛАНИЯ -->
+<div class="section-title">Пожелания</div>
+<div class="wish-box">
+Мы не будем оригинальными, но будем практичными. Лучший для нас подарок — это ваша денежная инвестиция в нашу молодую семью.<br><br>
+Просим не отягощать себя выбором цветов, наилучший подарок для нас — это ваше присутствие и тёплые слова.<br><br>
+Будем благодарны за сохранение уютного семейного вечера и отсутствие криков "Горько"
+</div>
+
+<!-- АНКЕТА -->
+<div class="section-title">Анкета гостя</div>
+
+<div class="text">
+Мы очень стараемся сделать праздник незабываемым, поэтому будем рады, если вы подтвердите своё присутствие и заполните анкету ниже, чтобы мы учли все детали
+</div>
+
+<form id="form">
+
+<input name="name" placeholder="Ваше имя" required>
+
+<select name="attend">
+<option>Да</option>
+<option>Нет</option>
+</select>
+
+<select name="count">
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+</select>
+
+<select name="alcohol">
+<option>Вино белое</option>
+<option>Вино красное</option>
+<option>Шампанское</option>
+<option>Водка</option>
+</select>
+
+<div class="button" onclick="send()">Отправить</div>
+
+</form>
+
+</div>
+
+<script>
+
+/* Таймер */
+const date = new Date("2026-06-26T17:00:00");
+
+setInterval(()=>{
+let now = new Date();
+let diff = date - now;
+
+d.innerHTML = Math.floor(diff/(1000*60*60*24));
+h.innerHTML = Math.floor(diff/(1000*60*60)%24);
+m.innerHTML = Math.floor(diff/(1000*60)%60);
+s.innerHTML = Math.floor(diff/1000%60);
+},1000);
+
+/* Анимация */
+const fades = document.querySelectorAll('.fade');
+window.addEventListener('scroll', ()=>{
+fades.forEach(el=>{
+if(el.getBoundingClientRect().top < window.innerHeight-50){
+el.classList.add('visible');
+}
+});
+});
+
+/* Отправка */
+function send(){
+fetch("https://sheet.best/api/sheets/ВАШ_ID",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+name:form.name.value,
+attend:form.attend.value,
+count:form.count.value,
+alcohol:form.alcohol.value
+})
+}).then(()=>alert("Ответ сохранён 💛"));
+}
+
+</script>
+
+</body>
+</html>
